@@ -1,0 +1,4610 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "TindaHUB API",
+  "version": "0.1.0",
+  "description": "Endpoint catalogue generated from the Axum route tables. Request and response bodies are described in docs/API.md. Authentication: server-side session cookie plus X-CSRF-Token header on unsafe methods."
+ },
+ "servers": [
+  {
+   "url": "/"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "session": {
+    "type": "apiKey",
+    "in": "cookie",
+    "name": "tinda_sid"
+   },
+   "csrf": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-CSRF-Token"
+   }
+  }
+ },
+ "security": [
+  {
+   "session": [],
+   "csrf": []
+  }
+ ],
+ "paths": {
+  "/api/v1/a/r/{name}": {
+   "post": {
+    "summary": "POST /api/v1/a/r/{name}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "GET /api/v1/a/r/{name}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/a/r/{name}/{id}": {
+   "patch": {
+    "summary": "PATCH /api/v1/a/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "summary": "DELETE /api/v1/a/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "GET /api/v1/a/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/admin/audit": {
+   "get": {
+    "summary": "GET /api/v1/admin/audit",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/backups": {
+   "post": {
+    "summary": "POST /api/v1/admin/backups",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/admin/backups",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/dashboard": {
+   "get": {
+    "summary": "GET /api/v1/admin/dashboard",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/marketplace": {
+   "get": {
+    "summary": "GET /api/v1/admin/marketplace",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/reports/platform": {
+   "get": {
+    "summary": "GET /api/v1/admin/reports/platform",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/settings": {
+   "put": {
+    "summary": "PUT /api/v1/admin/settings",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/admin/settings",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/subscriptions": {
+   "post": {
+    "summary": "POST /api/v1/admin/subscriptions",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/admin/subscriptions",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/subscriptions/{id}/cancel": {
+   "post": {
+    "summary": "POST /api/v1/admin/subscriptions/{id}/cancel",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/admin/suppliers": {
+   "get": {
+    "summary": "GET /api/v1/admin/suppliers",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/suppliers/{id}/{action}": {
+   "post": {
+    "summary": "POST /api/v1/admin/suppliers/{id}/{action}",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "action",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/admin/tenants": {
+   "get": {
+    "summary": "GET /api/v1/admin/tenants",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/tenants/{id}/{action}": {
+   "post": {
+    "summary": "POST /api/v1/admin/tenants/{id}/{action}",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "action",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/admin/transactions": {
+   "get": {
+    "summary": "GET /api/v1/admin/transactions",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/change-password": {
+   "post": {
+    "summary": "POST /api/v1/auth/change-password",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/login": {
+   "post": {
+    "summary": "POST /api/v1/auth/login",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "summary": "POST /api/v1/auth/logout",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/me": {
+   "get": {
+    "summary": "GET /api/v1/auth/me",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/mfa/disable": {
+   "post": {
+    "summary": "POST /api/v1/auth/mfa/disable",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/mfa/enable": {
+   "post": {
+    "summary": "POST /api/v1/auth/mfa/enable",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/mfa/setup": {
+   "post": {
+    "summary": "POST /api/v1/auth/mfa/setup",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/mfa/verify": {
+   "post": {
+    "summary": "POST /api/v1/auth/mfa/verify",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/register-customer": {
+   "post": {
+    "summary": "POST /api/v1/auth/register-customer",
+    "tags": [
+     "register"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/register-merchant": {
+   "post": {
+    "summary": "POST /api/v1/auth/register-merchant",
+    "tags": [
+     "register"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/register-supplier": {
+   "post": {
+    "summary": "POST /api/v1/auth/register-supplier",
+    "tags": [
+     "register"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/sessions": {
+   "get": {
+    "summary": "GET /api/v1/auth/sessions",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/sessions/{id}": {
+   "delete": {
+    "summary": "DELETE /api/v1/auth/sessions/{id}",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/auth/switch-tenant": {
+   "post": {
+    "summary": "POST /api/v1/auth/switch-tenant",
+    "tags": [
+     "auth"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/c/r/{name}": {
+   "post": {
+    "summary": "POST /api/v1/c/r/{name}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "GET /api/v1/c/r/{name}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/c/r/{name}/{id}": {
+   "patch": {
+    "summary": "PATCH /api/v1/c/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "summary": "DELETE /api/v1/c/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "GET /api/v1/c/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/health": {
+   "get": {
+    "summary": "Health check",
+    "tags": [
+     "router"
+    ],
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    }
+   }
+  },
+  "/api/v1/m/accounting/income-summary": {
+   "get": {
+    "summary": "GET /api/v1/m/accounting/income-summary",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/accounting/payables": {
+   "post": {
+    "summary": "POST /api/v1/m/accounting/payables",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/accounting/payables",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/accounting/payables/{id}/pay": {
+   "post": {
+    "summary": "POST /api/v1/m/accounting/payables/{id}/pay",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/accounting/receivables/{id}/pay": {
+   "post": {
+    "summary": "POST /api/v1/m/accounting/receivables/{id}/pay",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/accounting/supplier-payables": {
+   "get": {
+    "summary": "GET /api/v1/m/accounting/supplier-payables",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/audit": {
+   "get": {
+    "summary": "GET /api/v1/m/audit",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/bank/import": {
+   "post": {
+    "summary": "POST /api/v1/m/bank/import",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/bank/lines/{id}/match": {
+   "post": {
+    "summary": "POST /api/v1/m/bank/lines/{id}/match",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/bank/lines/{id}/suggestions": {
+   "get": {
+    "summary": "GET /api/v1/m/bank/lines/{id}/suggestions",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/bank/lines/{id}/{action}": {
+   "post": {
+    "summary": "POST /api/v1/m/bank/lines/{id}/{action}",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "action",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/bank/summary": {
+   "get": {
+    "summary": "GET /api/v1/m/bank/summary",
+    "tags": [
+     "accounting"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/crm/automations/{id}/run": {
+   "post": {
+    "summary": "POST /api/v1/m/crm/automations/{id}/run",
+    "tags": [
+     "crm"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/crm/campaigns/{id}/send": {
+   "post": {
+    "summary": "POST /api/v1/m/crm/campaigns/{id}/send",
+    "tags": [
+     "crm"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/crm/loyalty": {
+   "get": {
+    "summary": "GET /api/v1/m/crm/loyalty",
+    "tags": [
+     "crm"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/crm/loyalty/adjust": {
+   "post": {
+    "summary": "POST /api/v1/m/crm/loyalty/adjust",
+    "tags": [
+     "crm"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/crm/segments/{id}/members": {
+   "get": {
+    "summary": "GET /api/v1/m/crm/segments/{id}/members",
+    "tags": [
+     "crm"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/crm/threads": {
+   "get": {
+    "summary": "GET /api/v1/m/crm/threads",
+    "tags": [
+     "crm"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/crm/threads/{id}": {
+   "patch": {
+    "summary": "PATCH /api/v1/m/crm/threads/{id}",
+    "tags": [
+     "crm"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "GET /api/v1/m/crm/threads/{id}",
+    "tags": [
+     "crm"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/crm/threads/{id}/reply": {
+   "post": {
+    "summary": "POST /api/v1/m/crm/threads/{id}/reply",
+    "tags": [
+     "crm"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/customers/{id}/history": {
+   "get": {
+    "summary": "GET /api/v1/m/customers/{id}/history",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/dashboard": {
+   "get": {
+    "summary": "GET /api/v1/m/dashboard",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/inventory": {
+   "get": {
+    "summary": "GET /api/v1/m/inventory",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/inventory/adjust": {
+   "post": {
+    "summary": "POST /api/v1/m/inventory/adjust",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/inventory/{variant}": {
+   "get": {
+    "summary": "GET /api/v1/m/inventory/{variant}",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "variant",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/orders": {
+   "post": {
+    "summary": "POST /api/v1/m/orders",
+    "tags": [
+     "orders"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/orders",
+    "tags": [
+     "orders"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/orders/{id}": {
+   "get": {
+    "summary": "GET /api/v1/m/orders/{id}",
+    "tags": [
+     "orders"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/orders/{id}/purchase-orders": {
+   "post": {
+    "summary": "POST /api/v1/m/orders/{id}/purchase-orders",
+    "tags": [
+     "purchasing"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/orders/{id}/refunds": {
+   "post": {
+    "summary": "POST /api/v1/m/orders/{id}/refunds",
+    "tags": [
+     "returns"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/orders/{id}/returns": {
+   "post": {
+    "summary": "POST /api/v1/m/orders/{id}/returns",
+    "tags": [
+     "returns"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/orders/{id}/transition": {
+   "post": {
+    "summary": "POST /api/v1/m/orders/{id}/transition",
+    "tags": [
+     "orders"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/payments": {
+   "get": {
+    "summary": "GET /api/v1/m/payments",
+    "tags": [
+     "orders"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/payments/{id}/mark-paid": {
+   "post": {
+    "summary": "POST /api/v1/m/payments/{id}/mark-paid",
+    "tags": [
+     "orders"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/permissions": {
+   "get": {
+    "summary": "GET /api/v1/m/permissions",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/pos/products": {
+   "get": {
+    "summary": "GET /api/v1/m/pos/products",
+    "tags": [
+     "pos"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/pos/sales": {
+   "post": {
+    "summary": "POST /api/v1/m/pos/sales",
+    "tags": [
+     "pos"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/pos/sales",
+    "tags": [
+     "pos"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/pos/sales/{id}": {
+   "get": {
+    "summary": "GET /api/v1/m/pos/sales/{id}",
+    "tags": [
+     "pos"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/pos/sales/{id}/void": {
+   "post": {
+    "summary": "POST /api/v1/m/pos/sales/{id}/void",
+    "tags": [
+     "pos"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/purchase-orders": {
+   "post": {
+    "summary": "POST /api/v1/m/purchase-orders",
+    "tags": [
+     "purchasing"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/purchase-orders",
+    "tags": [
+     "purchasing"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/purchase-orders/{id}": {
+   "get": {
+    "summary": "GET /api/v1/m/purchase-orders/{id}",
+    "tags": [
+     "purchasing"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/purchase-orders/{id}/transition": {
+   "post": {
+    "summary": "POST /api/v1/m/purchase-orders/{id}/transition",
+    "tags": [
+     "purchasing"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/r/{name}": {
+   "post": {
+    "summary": "POST /api/v1/m/r/{name}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "GET /api/v1/m/r/{name}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/r/{name}/{id}": {
+   "patch": {
+    "summary": "PATCH /api/v1/m/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "summary": "DELETE /api/v1/m/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "GET /api/v1/m/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/refunds": {
+   "get": {
+    "summary": "GET /api/v1/m/refunds",
+    "tags": [
+     "returns"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/refunds/{id}/process": {
+   "post": {
+    "summary": "POST /api/v1/m/refunds/{id}/process",
+    "tags": [
+     "returns"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/reports/{name}": {
+   "get": {
+    "summary": "GET /api/v1/m/reports/{name}",
+    "tags": [
+     "reports"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/reprice": {
+   "post": {
+    "summary": "POST /api/v1/m/reprice",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/returns": {
+   "get": {
+    "summary": "GET /api/v1/m/returns",
+    "tags": [
+     "returns"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/returns/{id}/transition": {
+   "post": {
+    "summary": "POST /api/v1/m/returns/{id}/transition",
+    "tags": [
+     "returns"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/roles": {
+   "post": {
+    "summary": "POST /api/v1/m/roles",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/roles",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/roles/{id}": {
+   "patch": {
+    "summary": "PATCH /api/v1/m/roles/{id}",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "summary": "DELETE /api/v1/m/roles/{id}",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/settings": {
+   "patch": {
+    "summary": "PATCH /api/v1/m/settings",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/settings",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/shipments": {
+   "get": {
+    "summary": "GET /api/v1/m/shipments",
+    "tags": [
+     "purchasing"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/shipments/{id}": {
+   "patch": {
+    "summary": "PATCH /api/v1/m/shipments/{id}",
+    "tags": [
+     "purchasing"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/staff": {
+   "post": {
+    "summary": "POST /api/v1/m/staff",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/staff",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/staff/{id}": {
+   "patch": {
+    "summary": "PATCH /api/v1/m/staff/{id}",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/store": {
+   "patch": {
+    "summary": "PATCH /api/v1/m/store",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/store",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/supplier-catalog/{id}": {
+   "get": {
+    "summary": "GET /api/v1/m/supplier-catalog/{id}",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/supplier-directory": {
+   "get": {
+    "summary": "GET /api/v1/m/supplier-directory",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/suppliers": {
+   "post": {
+    "summary": "POST /api/v1/m/suppliers",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/suppliers",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/suppliers/link": {
+   "post": {
+    "summary": "POST /api/v1/m/suppliers/link",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/suppliers/{id}": {
+   "patch": {
+    "summary": "PATCH /api/v1/m/suppliers/{id}",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/wms/cycle-counts": {
+   "post": {
+    "summary": "POST /api/v1/m/wms/cycle-counts",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/wms/cycle-counts",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/wms/cycle-counts/{id}/complete": {
+   "post": {
+    "summary": "POST /api/v1/m/wms/cycle-counts/{id}/complete",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/wms/cycle-counts/{id}/lines": {
+   "patch": {
+    "summary": "PATCH /api/v1/m/wms/cycle-counts/{id}/lines",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/wms/pick-lists": {
+   "post": {
+    "summary": "POST /api/v1/m/wms/pick-lists",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/wms/pick-lists",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/wms/pick-lists/{id}/pack": {
+   "post": {
+    "summary": "POST /api/v1/m/wms/pick-lists/{id}/pack",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/wms/pick-lists/{id}/pick": {
+   "post": {
+    "summary": "POST /api/v1/m/wms/pick-lists/{id}/pick",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/m/wms/putaways": {
+   "post": {
+    "summary": "POST /api/v1/m/wms/putaways",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/wms/receipts": {
+   "post": {
+    "summary": "POST /api/v1/m/wms/receipts",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/wms/receipts",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/m/wms/transfers": {
+   "post": {
+    "summary": "POST /api/v1/m/wms/transfers",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/m/wms/transfers",
+    "tags": [
+     "wms"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/me/notifications": {
+   "get": {
+    "summary": "GET /api/v1/me/notifications",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/me/notifications/read": {
+   "post": {
+    "summary": "POST /api/v1/me/notifications/read",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/me/orders": {
+   "get": {
+    "summary": "GET /api/v1/me/orders",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/me/orders/{id}": {
+   "get": {
+    "summary": "GET /api/v1/me/orders/{id}",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/me/orders/{id}/cancel": {
+   "post": {
+    "summary": "POST /api/v1/me/orders/{id}/cancel",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/me/orders/{id}/pay": {
+   "post": {
+    "summary": "POST /api/v1/me/orders/{id}/pay",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/me/orders/{id}/return-request": {
+   "post": {
+    "summary": "POST /api/v1/me/orders/{id}/return-request",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/me/orders/{id}/transfer-reference": {
+   "post": {
+    "summary": "POST /api/v1/me/orders/{id}/transfer-reference",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/me/profile": {
+   "put": {
+    "summary": "PUT /api/v1/me/profile",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/me/profile",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/me/support": {
+   "get": {
+    "summary": "GET /api/v1/me/support",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/me/support/{id}": {
+   "get": {
+    "summary": "GET /api/v1/me/support/{id}",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/me/support/{id}/messages": {
+   "post": {
+    "summary": "POST /api/v1/me/support/{id}/messages",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/platform-settings": {
+   "get": {
+    "summary": "GET /api/v1/platform-settings",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/s/dashboard": {
+   "get": {
+    "summary": "GET /api/v1/s/dashboard",
+    "tags": [
+     "supplier"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/s/inventory": {
+   "get": {
+    "summary": "GET /api/v1/s/inventory",
+    "tags": [
+     "supplier"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/s/payouts": {
+   "get": {
+    "summary": "GET /api/v1/s/payouts",
+    "tags": [
+     "supplier"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/s/profile": {
+   "patch": {
+    "summary": "PATCH /api/v1/s/profile",
+    "tags": [
+     "supplier"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/s/profile",
+    "tags": [
+     "supplier"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/s/purchase-orders": {
+   "get": {
+    "summary": "GET /api/v1/s/purchase-orders",
+    "tags": [
+     "supplier"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/s/purchase-orders/{id}": {
+   "get": {
+    "summary": "GET /api/v1/s/purchase-orders/{id}",
+    "tags": [
+     "supplier"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/s/purchase-orders/{id}/{action}": {
+   "post": {
+    "summary": "POST /api/v1/s/purchase-orders/{id}/{action}",
+    "tags": [
+     "supplier"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "action",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/s/r/{name}": {
+   "post": {
+    "summary": "POST /api/v1/s/r/{name}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "GET /api/v1/s/r/{name}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/s/r/{name}/{id}": {
+   "patch": {
+    "summary": "PATCH /api/v1/s/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "summary": "DELETE /api/v1/s/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "GET /api/v1/s/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/s/shipments": {
+   "get": {
+    "summary": "GET /api/v1/s/shipments",
+    "tags": [
+     "supplier"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  },
+  "/api/v1/s/shipments/{id}": {
+   "patch": {
+    "summary": "PATCH /api/v1/s/shipments/{id}",
+    "tags": [
+     "supplier"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/store/{slug}": {
+   "get": {
+    "summary": "GET /api/v1/store/{slug}",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/store/{slug}/cart": {
+   "put": {
+    "summary": "PUT /api/v1/store/{slug}/cart",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "GET /api/v1/store/{slug}/cart",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/store/{slug}/cart/{variant}": {
+   "delete": {
+    "summary": "DELETE /api/v1/store/{slug}/cart/{variant}",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "variant",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/store/{slug}/checkout": {
+   "post": {
+    "summary": "POST /api/v1/store/{slug}/checkout",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/store/{slug}/products": {
+   "get": {
+    "summary": "GET /api/v1/store/{slug}/products",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/store/{slug}/products/{pslug}": {
+   "get": {
+    "summary": "GET /api/v1/store/{slug}/products/{pslug}",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "pslug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/store/{slug}/quote": {
+   "post": {
+    "summary": "POST /api/v1/store/{slug}/quote",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/store/{slug}/support": {
+   "post": {
+    "summary": "POST /api/v1/store/{slug}/support",
+    "tags": [
+     "storefront"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/uploads": {
+   "post": {
+    "summary": "POST /api/v1/uploads",
+    "tags": [
+     "files"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /api/v1/uploads",
+    "tags": [
+     "files"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    }
+   }
+  }
+ }
+}

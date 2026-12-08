@@ -2,6 +2,13 @@
 -- Context comes from transaction-local settings: app.tenant_id, app.user_id, app.role, app.supplier_id.
 -- 'service' is an internal role used only by backend code for fixed, tenant-scoped workflow steps.
 
+-- The SECURITY DEFINER lookups below must read across tenants, so the role that owns them has to bypass row-level security.
+DO $$ BEGIN
+  IF NOT (SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user) THEN
+    RAISE EXCEPTION 'Run migrations as a role with BYPASSRLS or SUPERUSER (see docs/create_roles.sql). The running API must NOT use that role.';
+  END IF;
+END $$;
+
 -- Resolve a public store link to a tenant id (only published stores of active tenants).
 CREATE FUNCTION resolve_store(p_slug text) RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT t.id FROM tenants t JOIN stores s ON s.tenant_id = t.id
@@ -162,10 +169,11 @@ CREATE POLICY ps_read ON platform_settings FOR SELECT USING (true);
 CREATE POLICY ps_write ON platform_settings FOR ALL USING (app_is_admin()) WITH CHECK (app_is_admin());
 ALTER TABLE platform_backups ENABLE ROW LEVEL SECURITY; ALTER TABLE platform_backups FORCE ROW LEVEL SECURITY;
 CREATE POLICY backups_admin ON platform_backups FOR ALL USING (app_is_admin()) WITH CHECK (app_is_admin());
--- Temporarily remove FORCE RLS for migration seed inserts.
+
+-- Reference data: permission role templates (copied into each merchant when it registers) and platform defaults.
+-- The schema owner is subject to FORCE ROW LEVEL SECURITY too, so it is lifted only while seeding these two tables.
 ALTER TABLE roles NO FORCE ROW LEVEL SECURITY;
 ALTER TABLE platform_settings NO FORCE ROW LEVEL SECURITY;
--- Reference data: permission role templates (copied into each merchant when it registers) and platform defaults.
 INSERT INTO roles (tenant_id, name, description, permissions, is_template) VALUES
  (NULL, 'Manager', 'Runs day-to-day operations', (SELECT array_agg(r || '.' || a) FROM unnest(ARRAY['products','suppliers','inventory','orders','shipments','payments','refunds','purchasing','pos','warehouse','customers','crm','promotions','accounting','reports','settings','audit']) r, unnest(ARRAY['view','create','edit','delete','approve','process']) a), true),
  (NULL, 'Accountant', 'Financial records and reports', ARRAY['accounting.view','accounting.create','accounting.edit','accounting.delete','accounting.approve','accounting.process','payments.view','refunds.view','orders.view','purchasing.view','suppliers.view','reports.view','customers.view'], true),
@@ -181,9 +189,9 @@ INSERT INTO platform_settings (key, value) VALUES
  ('platform_name', '"TindaHUB"'),
  ('maintenance_notice', '""'),
  ('require_supplier_approval', 'true');
--- Restore FORCE RLS after seed inserts.
 ALTER TABLE roles FORCE ROW LEVEL SECURITY;
 ALTER TABLE platform_settings FORCE ROW LEVEL SECURITY;
+
 -- Grants for the application role (it must NOT be a superuser and must NOT have BYPASSRLS).
 DO $$ BEGIN
   IF EXISTS (SELECT FROM pg_roles WHERE rolname = 'tindahub_app') THEN

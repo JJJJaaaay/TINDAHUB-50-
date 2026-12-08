@@ -232,6 +232,14 @@ def main():
     ST.login(f"cash{RUN}@ex.com", PW)
     c, j = ST.req("POST", "/m/pos/sales", {"items": [{"variant_id": v2["id"], "qty": 1}], "payment_method": "cash", "amount_tendered": "1000"}); check("revoked permission takes effect immediately", c == 403, j)
     c, j = ST.req("GET", "/m/staff"); check("staff cannot list staff", c == 403, j)
+    c, sl = A.req("GET", "/m/staff"); st_row = [x for x in sl["data"] if x["email"] == f"cash{RUN}@ex.com"][0]; owner_row = [x for x in sl["data"] if x["kind"] == "owner"][0]
+    c, j = ST.req("POST", f"/m/staff/{st_row['id']}/reset-password", {"password": "NewPassw0rd!!"}); check("staff without permission cannot reset passwords", c == 403, j)
+    c, j = A.req("POST", f"/m/staff/{st_row['id']}/reset-password", {"password": "weak"}); check("weak reset password rejected", c == 422, j)
+    c, j = A.req("POST", f"/m/staff/{owner_row['id']}/reset-password", {"password": "NewPassw0rd!!"}); check("owner password cannot be reset through staff reset", c == 403, j)
+    c, j = A.req("POST", f"/m/staff/{st_row['id']}/reset-password", {"password": "NewPassw0rd!!"}); check("owner resets staff password", c == 200, j)
+    c, _ = C().login(f"cash{RUN}@ex.com", PW); check("old staff password stops working", c == 403)
+    c, _ = C().login(f"cash{RUN}@ex.com", "NewPassw0rd!!"); check("new staff password works", c == 200)
+    c, j = ST.req("GET", "/m/pos/products"); check("staff sessions revoked after password reset", c == 401, j)
 
     # role boundaries / authn / csrf / sessions
     anon = C()
@@ -263,9 +271,12 @@ def main():
     c, j = bf.login("nobody@ex.com", "whatever12345"); check("unknown email gives same generic error", c == 403 and "Invalid email or password" in str(j), j)
 
     # admin controls
+    c, j = A.req("POST", f"/admin/tenants/{tenants[mb_slug]}/reset-owner-password", {"password": "OwnerNewPass1!"}); check("merchant cannot use admin password reset", c in (401, 403), j)
+    c, j = admin.req("POST", f"/admin/tenants/{tenants[mb_slug]}/reset-owner-password", {"password": "OwnerNewPass1!"}); check("admin resets a business owner's password", c == 200, j)
+    c, _ = C().login(f"b{RUN}@ex.com", "OwnerNewPass1!"); check("owner can log in with the reset password", c == 200)
     c, j = admin.req("POST", f"/admin/tenants/{tenants[mb_slug]}/suspend", {}); check("suspend requires reason", c == 422, j)
     c, j = admin.req("POST", f"/admin/tenants/{tenants[mb_slug]}/suspend", {"reason": "Policy review"}); check("admin suspends merchant B", c == 200, j)
-    B.login(f"b{RUN}@ex.com", PW); c, j = B.req("GET", "/m/r/products"); check("suspended merchant blocked", c == 403, j)
+    B.login(f"b{RUN}@ex.com", "OwnerNewPass1!"); c, j = B.req("GET", "/m/r/products"); check("suspended merchant blocked", c == 403, j)
     c, j = C1.req("GET", f"/store/{mb_slug}/products"); check("suspended store hidden from storefront", c == 404, j)
     c, j = admin.req("GET", "/admin/transactions?type=orders"); check("admin transactions view", c == 200 and j["total"] >= 2, j)
     c, j = admin.req("GET", "/admin/marketplace?q=Phone"); check("admin marketplace view", c == 200 and j["total"] >= 1, j)

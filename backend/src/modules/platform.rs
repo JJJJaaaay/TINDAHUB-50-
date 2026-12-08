@@ -82,6 +82,39 @@ async fn tenant_action(State(st): State<AppState>, a: Auth, Path((id, action)): 
     Ok(Json(json!({ "id": id, "status": to })))
 }
 
+#[derive(Deserialize)]
+struct ResetPw { password: String }
+
+async fn reset_user_password(st: &AppState, a: &Auth, user: Uuid, password: String, action: &str, resource: &str, id: Uuid) -> AppResult<Json<Value>> {
+    let ctx = admin(a)?;
+    let email: String = sqlx::query_scalar("SELECT email FROM users WHERE id = $1").bind(user).fetch_optional(&st.pool).await?.ok_or(AppError::NotFound)?;
+    crate::security::validate_password(&password, &email)?;
+    let hash = crate::security::hash_password(password).await?;
+    sqlx::query("UPDATE users SET password_hash = $2, failed_logins = 0, locked_until = NULL WHERE id = $1").bind(user).bind(hash).execute(&st.pool).await?;
+    sqlx::query("UPDATE sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL").bind(user).execute(&st.pool).await?;
+    let mut tx = db::begin(&st.pool, &ctx).await?;
+    audit::log(&mut tx, a, action, resource, Some(&id.to_string()), json!({ "user_id": user })).await?;
+    tx.commit().await?;
+    Ok(Json(json!({ "ok": true })))
+}
+
+async fn reset_owner_password(State(st): State<AppState>, a: Auth, Path(id): Path<Uuid>, Json(b): Json<ResetPw>) -> AppResult<Json<Value>> {
+    let ctx = admin(&a)?;
+    let mut tx = db::begin(&st.pool, &ctx).await?;
+    let owner: Uuid = sqlx::query_scalar("SELECT owner_user_id FROM tenants WHERE id = $1").bind(id).fetch_optional(&mut *tx).await?.ok_or(AppError::NotFound)?;
+    tx.commit().await?;
+    reset_user_password(&st, &a, owner, b.password, "merchant.owner_password_reset", "tenant", id).await
+}
+
+async fn reset_supplier_password(State(st): State<AppState>, a: Auth, Path(id): Path<Uuid>, Json(b): Json<ResetPw>) -> AppResult<Json<Value>> {
+    let ctx = admin(&a)?;
+    let mut tx = db::begin(&st.pool, &ctx).await?;
+    let user: Option<Uuid> = sqlx::query_scalar("SELECT user_id FROM supplier_profiles WHERE id = $1").bind(id).fetch_optional(&mut *tx).await?.ok_or(AppError::NotFound)?;
+    tx.commit().await?;
+    let user = user.ok_or_else(|| conflict("This supplier has no login account"))?;
+    reset_user_password(&st, &a, user, b.password, "supplier.password_reset", "supplier", id).await
+}
+
 async fn suppliers_list(State(st): State<AppState>, a: Auth, AxQuery(q): AxQuery<Query>) -> AppResult<Json<Value>> {
     let ctx = admin(&a)?;
     let (page, per) = page_params(&q);
@@ -323,6 +356,8 @@ pub fn routes() -> Router<AppState> {
         .route("/admin/dashboard", get(dashboard))
         .route("/admin/tenants", get(tenants_list))
         .route("/admin/tenants/{id}/{action}", post(tenant_action))
+        .route("/admin/tenants/{id}/reset-owner-password", post(reset_owner_password))
+        .route("/admin/suppliers/{id}/reset-password", post(reset_supplier_password))
         .route("/admin/suppliers", get(suppliers_list))
         .route("/admin/suppliers/{id}/{action}", post(supplier_action))
         .route("/admin/subscriptions", get(subscriptions_list).post(subscriptions_create))

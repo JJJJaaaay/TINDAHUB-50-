@@ -32,8 +32,8 @@
  ],
  "paths": {
   "/api/v1/a/r/{name}": {
-   "post": {
-    "summary": "POST /api/v1/a/r/{name}",
+   "get": {
+    "summary": "GET /api/v1/a/r/{name}",
     "tags": [
      "crud"
     ],
@@ -62,8 +62,8 @@
      }
     ]
    },
-   "get": {
-    "summary": "GET /api/v1/a/r/{name}",
+   "post": {
+    "summary": "POST /api/v1/a/r/{name}",
     "tags": [
      "crud"
     ],
@@ -94,6 +94,44 @@
    }
   },
   "/api/v1/a/r/{name}/{id}": {
+   "get": {
+    "summary": "GET /api/v1/a/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
    "patch": {
     "summary": "PATCH /api/v1/a/r/{name}/{id}",
     "tags": [
@@ -169,44 +207,6 @@
       }
      }
     ]
-   },
-   "get": {
-    "summary": "GET /api/v1/a/r/{name}/{id}",
-    "tags": [
-     "crud"
-    ],
-    "responses": {
-     "200": {
-      "description": "Success"
-     },
-     "401": {
-      "description": "Not logged in"
-     },
-     "403": {
-      "description": "Not allowed (role, permission, CSRF or tenant)"
-     },
-     "422": {
-      "description": "Validation error"
-     }
-    },
-    "parameters": [
-     {
-      "name": "name",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ]
    }
   },
   "/api/v1/admin/audit": {
@@ -232,8 +232,8 @@
    }
   },
   "/api/v1/admin/backups": {
-   "post": {
-    "summary": "POST /api/v1/admin/backups",
+   "get": {
+    "summary": "GET /api/v1/admin/backups",
     "tags": [
      "platform"
     ],
@@ -252,8 +252,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/admin/backups",
+   "post": {
+    "summary": "POST /api/v1/admin/backups",
     "tags": [
      "platform"
     ],
@@ -340,8 +340,8 @@
    }
   },
   "/api/v1/admin/settings": {
-   "put": {
-    "summary": "PUT /api/v1/admin/settings",
+   "get": {
+    "summary": "GET /api/v1/admin/settings",
     "tags": [
      "platform"
     ],
@@ -360,8 +360,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/admin/settings",
+   "put": {
+    "summary": "PUT /api/v1/admin/settings",
     "tags": [
      "platform"
     ],
@@ -382,8 +382,8 @@
    }
   },
   "/api/v1/admin/subscriptions": {
-   "post": {
-    "summary": "POST /api/v1/admin/subscriptions",
+   "get": {
+    "summary": "GET /api/v1/admin/subscriptions",
     "tags": [
      "platform"
     ],
@@ -402,8 +402,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/admin/subscriptions",
+   "post": {
+    "summary": "POST /api/v1/admin/subscriptions",
     "tags": [
      "platform"
     ],
@@ -477,6 +477,38 @@
     }
    }
   },
+  "/api/v1/admin/suppliers/{id}/reset-password": {
+   "post": {
+    "summary": "POST /api/v1/admin/suppliers/{id}/reset-password",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
   "/api/v1/admin/suppliers/{id}/{action}": {
    "post": {
     "summary": "POST /api/v1/admin/suppliers/{id}/{action}",
@@ -537,6 +569,38 @@
       "description": "Validation error"
      }
     }
+   }
+  },
+  "/api/v1/admin/tenants/{id}/reset-owner-password": {
+   "post": {
+    "summary": "POST /api/v1/admin/tenants/{id}/reset-owner-password",
+    "tags": [
+     "platform"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
    }
   },
   "/api/v1/admin/tenants/{id}/{action}": {
@@ -920,8 +984,8 @@
    }
   },
   "/api/v1/c/r/{name}": {
-   "post": {
-    "summary": "POST /api/v1/c/r/{name}",
+   "get": {
+    "summary": "GET /api/v1/c/r/{name}",
     "tags": [
      "crud"
     ],
@@ -950,8 +1014,8 @@
      }
     ]
    },
-   "get": {
-    "summary": "GET /api/v1/c/r/{name}",
+   "post": {
+    "summary": "POST /api/v1/c/r/{name}",
     "tags": [
      "crud"
     ],
@@ -982,6 +1046,44 @@
    }
   },
   "/api/v1/c/r/{name}/{id}": {
+   "get": {
+    "summary": "GET /api/v1/c/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
    "patch": {
     "summary": "PATCH /api/v1/c/r/{name}/{id}",
     "tags": [
@@ -1057,11 +1159,26 @@
       }
      }
     ]
-   },
+   }
+  },
+  "/api/v1/health": {
    "get": {
-    "summary": "GET /api/v1/c/r/{name}/{id}",
+    "summary": "Health check",
     "tags": [
-     "crud"
+     "router"
+    ],
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    }
+   }
+  },
+  "/api/v1/healthz": {
+   "get": {
+    "summary": "GET /api/v1/healthz",
+    "tags": [
+     "router"
     ],
     "responses": {
      "200": {
@@ -1075,37 +1192,6 @@
      },
      "422": {
       "description": "Validation error"
-     }
-    },
-    "parameters": [
-     {
-      "name": "name",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ]
-   }
-  },
-  "/api/v1/health": {
-   "get": {
-    "summary": "Health check",
-    "tags": [
-     "router"
-    ],
-    "responses": {
-     "200": {
-      "description": "ok"
      }
     }
    }
@@ -1133,8 +1219,8 @@
    }
   },
   "/api/v1/m/accounting/payables": {
-   "post": {
-    "summary": "POST /api/v1/m/accounting/payables",
+   "get": {
+    "summary": "GET /api/v1/m/accounting/payables",
     "tags": [
      "accounting"
     ],
@@ -1153,8 +1239,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/accounting/payables",
+   "post": {
+    "summary": "POST /api/v1/m/accounting/payables",
     "tags": [
      "accounting"
     ],
@@ -1593,8 +1679,8 @@
    }
   },
   "/api/v1/m/crm/threads/{id}": {
-   "patch": {
-    "summary": "PATCH /api/v1/m/crm/threads/{id}",
+   "get": {
+    "summary": "GET /api/v1/m/crm/threads/{id}",
     "tags": [
      "crm"
     ],
@@ -1623,8 +1709,8 @@
      }
     ]
    },
-   "get": {
-    "summary": "GET /api/v1/m/crm/threads/{id}",
+   "patch": {
+    "summary": "PATCH /api/v1/m/crm/threads/{id}",
     "tags": [
      "crm"
     ],
@@ -1817,8 +1903,8 @@
    }
   },
   "/api/v1/m/orders": {
-   "post": {
-    "summary": "POST /api/v1/m/orders",
+   "get": {
+    "summary": "GET /api/v1/m/orders",
     "tags": [
      "orders"
     ],
@@ -1837,8 +1923,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/orders",
+   "post": {
+    "summary": "POST /api/v1/m/orders",
     "tags": [
      "orders"
     ],
@@ -2117,8 +2203,8 @@
    }
   },
   "/api/v1/m/pos/sales": {
-   "post": {
-    "summary": "POST /api/v1/m/pos/sales",
+   "get": {
+    "summary": "GET /api/v1/m/pos/sales",
     "tags": [
      "pos"
     ],
@@ -2137,8 +2223,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/pos/sales",
+   "post": {
+    "summary": "POST /api/v1/m/pos/sales",
     "tags": [
      "pos"
     ],
@@ -2223,8 +2309,8 @@
    }
   },
   "/api/v1/m/purchase-orders": {
-   "post": {
-    "summary": "POST /api/v1/m/purchase-orders",
+   "get": {
+    "summary": "GET /api/v1/m/purchase-orders",
     "tags": [
      "purchasing"
     ],
@@ -2243,8 +2329,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/purchase-orders",
+   "post": {
+    "summary": "POST /api/v1/m/purchase-orders",
     "tags": [
      "purchasing"
     ],
@@ -2329,8 +2415,8 @@
    }
   },
   "/api/v1/m/r/{name}": {
-   "post": {
-    "summary": "POST /api/v1/m/r/{name}",
+   "get": {
+    "summary": "GET /api/v1/m/r/{name}",
     "tags": [
      "crud"
     ],
@@ -2359,8 +2445,8 @@
      }
     ]
    },
-   "get": {
-    "summary": "GET /api/v1/m/r/{name}",
+   "post": {
+    "summary": "POST /api/v1/m/r/{name}",
     "tags": [
      "crud"
     ],
@@ -2391,6 +2477,44 @@
    }
   },
   "/api/v1/m/r/{name}/{id}": {
+   "get": {
+    "summary": "GET /api/v1/m/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
    "patch": {
     "summary": "PATCH /api/v1/m/r/{name}/{id}",
     "tags": [
@@ -2431,44 +2555,6 @@
    },
    "delete": {
     "summary": "DELETE /api/v1/m/r/{name}/{id}",
-    "tags": [
-     "crud"
-    ],
-    "responses": {
-     "200": {
-      "description": "Success"
-     },
-     "401": {
-      "description": "Not logged in"
-     },
-     "403": {
-      "description": "Not allowed (role, permission, CSRF or tenant)"
-     },
-     "422": {
-      "description": "Validation error"
-     }
-    },
-    "parameters": [
-     {
-      "name": "name",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ]
-   },
-   "get": {
-    "summary": "GET /api/v1/m/r/{name}/{id}",
     "tags": [
      "crud"
     ],
@@ -2669,8 +2755,8 @@
    }
   },
   "/api/v1/m/roles": {
-   "post": {
-    "summary": "POST /api/v1/m/roles",
+   "get": {
+    "summary": "GET /api/v1/m/roles",
     "tags": [
      "merchant"
     ],
@@ -2689,8 +2775,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/roles",
+   "post": {
+    "summary": "POST /api/v1/m/roles",
     "tags": [
      "merchant"
     ],
@@ -2773,8 +2859,8 @@
    }
   },
   "/api/v1/m/settings": {
-   "patch": {
-    "summary": "PATCH /api/v1/m/settings",
+   "get": {
+    "summary": "GET /api/v1/m/settings",
     "tags": [
      "merchant"
     ],
@@ -2793,8 +2879,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/settings",
+   "patch": {
+    "summary": "PATCH /api/v1/m/settings",
     "tags": [
      "merchant"
     ],
@@ -2869,8 +2955,8 @@
    }
   },
   "/api/v1/m/staff": {
-   "post": {
-    "summary": "POST /api/v1/m/staff",
+   "get": {
+    "summary": "GET /api/v1/m/staff",
     "tags": [
      "merchant"
     ],
@@ -2889,8 +2975,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/staff",
+   "post": {
+    "summary": "POST /api/v1/m/staff",
     "tags": [
      "merchant"
     ],
@@ -2942,9 +3028,41 @@
     ]
    }
   },
+  "/api/v1/m/staff/{id}/reset-password": {
+   "post": {
+    "summary": "POST /api/v1/m/staff/{id}/reset-password",
+    "tags": [
+     "merchant"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
   "/api/v1/m/store": {
-   "patch": {
-    "summary": "PATCH /api/v1/m/store",
+   "get": {
+    "summary": "GET /api/v1/m/store",
     "tags": [
      "merchant"
     ],
@@ -2963,8 +3081,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/store",
+   "patch": {
+    "summary": "PATCH /api/v1/m/store",
     "tags": [
      "merchant"
     ],
@@ -3039,8 +3157,8 @@
    }
   },
   "/api/v1/m/suppliers": {
-   "post": {
-    "summary": "POST /api/v1/m/suppliers",
+   "get": {
+    "summary": "GET /api/v1/m/suppliers",
     "tags": [
      "merchant"
     ],
@@ -3059,8 +3177,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/suppliers",
+   "post": {
+    "summary": "POST /api/v1/m/suppliers",
     "tags": [
      "merchant"
     ],
@@ -3135,8 +3253,8 @@
    }
   },
   "/api/v1/m/wms/cycle-counts": {
-   "post": {
-    "summary": "POST /api/v1/m/wms/cycle-counts",
+   "get": {
+    "summary": "GET /api/v1/m/wms/cycle-counts",
     "tags": [
      "wms"
     ],
@@ -3155,8 +3273,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/wms/cycle-counts",
+   "post": {
+    "summary": "POST /api/v1/m/wms/cycle-counts",
     "tags": [
      "wms"
     ],
@@ -3241,8 +3359,8 @@
    }
   },
   "/api/v1/m/wms/pick-lists": {
-   "post": {
-    "summary": "POST /api/v1/m/wms/pick-lists",
+   "get": {
+    "summary": "GET /api/v1/m/wms/pick-lists",
     "tags": [
      "wms"
     ],
@@ -3261,8 +3379,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/wms/pick-lists",
+   "post": {
+    "summary": "POST /api/v1/m/wms/pick-lists",
     "tags": [
      "wms"
     ],
@@ -3369,8 +3487,8 @@
    }
   },
   "/api/v1/m/wms/receipts": {
-   "post": {
-    "summary": "POST /api/v1/m/wms/receipts",
+   "get": {
+    "summary": "GET /api/v1/m/wms/receipts",
     "tags": [
      "wms"
     ],
@@ -3389,8 +3507,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/wms/receipts",
+   "post": {
+    "summary": "POST /api/v1/m/wms/receipts",
     "tags": [
      "wms"
     ],
@@ -3411,8 +3529,8 @@
    }
   },
   "/api/v1/m/wms/transfers": {
-   "post": {
-    "summary": "POST /api/v1/m/wms/transfers",
+   "get": {
+    "summary": "GET /api/v1/m/wms/transfers",
     "tags": [
      "wms"
     ],
@@ -3431,8 +3549,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/m/wms/transfers",
+   "post": {
+    "summary": "POST /api/v1/m/wms/transfers",
     "tags": [
      "wms"
     ],
@@ -3679,8 +3797,8 @@
    }
   },
   "/api/v1/me/profile": {
-   "put": {
-    "summary": "PUT /api/v1/me/profile",
+   "get": {
+    "summary": "GET /api/v1/me/profile",
     "tags": [
      "storefront"
     ],
@@ -3699,8 +3817,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/me/profile",
+   "put": {
+    "summary": "PUT /api/v1/me/profile",
     "tags": [
      "storefront"
     ],
@@ -3895,8 +4013,8 @@
    }
   },
   "/api/v1/s/profile": {
-   "patch": {
-    "summary": "PATCH /api/v1/s/profile",
+   "get": {
+    "summary": "GET /api/v1/s/profile",
     "tags": [
      "supplier"
     ],
@@ -3915,8 +4033,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/s/profile",
+   "patch": {
+    "summary": "PATCH /api/v1/s/profile",
     "tags": [
      "supplier"
     ],
@@ -4031,8 +4149,8 @@
    }
   },
   "/api/v1/s/r/{name}": {
-   "post": {
-    "summary": "POST /api/v1/s/r/{name}",
+   "get": {
+    "summary": "GET /api/v1/s/r/{name}",
     "tags": [
      "crud"
     ],
@@ -4061,8 +4179,8 @@
      }
     ]
    },
-   "get": {
-    "summary": "GET /api/v1/s/r/{name}",
+   "post": {
+    "summary": "POST /api/v1/s/r/{name}",
     "tags": [
      "crud"
     ],
@@ -4093,6 +4211,44 @@
    }
   },
   "/api/v1/s/r/{name}/{id}": {
+   "get": {
+    "summary": "GET /api/v1/s/r/{name}/{id}",
+    "tags": [
+     "crud"
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "401": {
+      "description": "Not logged in"
+     },
+     "403": {
+      "description": "Not allowed (role, permission, CSRF or tenant)"
+     },
+     "422": {
+      "description": "Validation error"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
    "patch": {
     "summary": "PATCH /api/v1/s/r/{name}/{id}",
     "tags": [
@@ -4133,44 +4289,6 @@
    },
    "delete": {
     "summary": "DELETE /api/v1/s/r/{name}/{id}",
-    "tags": [
-     "crud"
-    ],
-    "responses": {
-     "200": {
-      "description": "Success"
-     },
-     "401": {
-      "description": "Not logged in"
-     },
-     "403": {
-      "description": "Not allowed (role, permission, CSRF or tenant)"
-     },
-     "422": {
-      "description": "Validation error"
-     }
-    },
-    "parameters": [
-     {
-      "name": "name",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ]
-   },
-   "get": {
-    "summary": "GET /api/v1/s/r/{name}/{id}",
     "tags": [
      "crud"
     ],
@@ -4295,8 +4413,8 @@
    }
   },
   "/api/v1/store/{slug}/cart": {
-   "put": {
-    "summary": "PUT /api/v1/store/{slug}/cart",
+   "get": {
+    "summary": "GET /api/v1/store/{slug}/cart",
     "tags": [
      "storefront"
     ],
@@ -4325,8 +4443,8 @@
      }
     ]
    },
-   "get": {
-    "summary": "GET /api/v1/store/{slug}/cart",
+   "put": {
+    "summary": "PUT /api/v1/store/{slug}/cart",
     "tags": [
      "storefront"
     ],
@@ -4565,8 +4683,8 @@
    }
   },
   "/api/v1/uploads": {
-   "post": {
-    "summary": "POST /api/v1/uploads",
+   "get": {
+    "summary": "GET /api/v1/uploads",
     "tags": [
      "files"
     ],
@@ -4585,8 +4703,8 @@
      }
     }
    },
-   "get": {
-    "summary": "GET /api/v1/uploads",
+   "post": {
+    "summary": "POST /api/v1/uploads",
     "tags": [
      "files"
     ],

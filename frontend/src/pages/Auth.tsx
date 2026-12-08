@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ShieldCheck, Store } from "lucide-react";
-import { loadMe, post, api, get } from "@/lib/api";
+import { loadMe, post, api, get, del } from "@/lib/api";
 import { homeFor, useAuth, type Me } from "@/store/auth";
 import { Button, Card, CardContent, CardHeader, CardTitle, Field, Input, Select, Spinner } from "@/components/ui";
 import { toast } from "@/store/toast";
@@ -134,30 +134,82 @@ export function Security() {
   const [codes, setCodes] = React.useState<string[] | null>(null);
   const [code, setCode] = React.useState("");
   const [err, setErr] = React.useState("");
+  const [pw, setPw] = React.useState({ current: "", next: "", confirm: "" }); const [pwErr, setPwErr] = React.useState(""); const [pwBusy, setPwBusy] = React.useState(false);
+  const [sessions, setSessions] = React.useState<any[] | null>(null);
+  const [off, setOff] = React.useState({ password: "", code: "" }); const [offErr, setOffErr] = React.useState("");
   React.useEffect(() => { if (!me) void loadMe().then((m) => { if (!m) navigate("/login"); }); }, [me, navigate]);
+  const loadSessions = React.useCallback(() => { get<any>("/auth/sessions").then((r) => setSessions(r.data)).catch(() => setSessions([])); }, []);
+  React.useEffect(() => { if (me && !me.mfa_required && !me.mfa_enrollment_required) loadSessions(); }, [me, loadSessions]);
   if (!me) return <Spinner />;
   if (me.mfa_required) return <Shell title="Two-factor verification"><MfaVerify onDone={(m) => navigate(homeFor(m))} /></Shell>;
+  const enrolling = me.mfa_enrollment_required;
   return (
-    <Shell title="Account security" subtitle={me.mfa_enrollment_required ? "Platform administrators must enable two-factor authentication before continuing." : "Protect your account with an authenticator app."}>
-      {codes ? (
-        <div className="space-y-3">
-          <p className="text-sm">Two-factor authentication is on. Save these recovery codes somewhere safe. Each works once and they will not be shown again.</p>
-          <pre className="rounded-md bg-muted p-3 text-sm">{codes.join("\n")}</pre>
-          <Button className="w-full" onClick={async () => { const m = await loadMe(); navigate(homeFor(m)); }}>Continue</Button>
-        </div>
-      ) : me.user.mfa_enabled ? (
-        <p className="flex items-center gap-2 text-sm"><ShieldCheck className="h-5 w-5 text-primary" />Two-factor authentication is enabled on your account.</p>
-      ) : setup ? (
-        <form className="space-y-3" onSubmit={async (e) => { e.preventDefault(); try { const r = await post<{ recovery_codes: string[] }>("/auth/mfa/enable", { code }); setCodes(r.recovery_codes); setMe({ ...me, user: { ...me.user, mfa_enabled: true }, mfa_enrollment_required: false }); } catch (x) { setErr((x as Error).message); } }}>
-          <p className="text-sm">Add this key to your authenticator app (manual entry), then enter the 6-digit code.</p>
-          <code className="block break-all rounded-md bg-muted p-2 text-sm">{setup.secret}</code>
-          <Field label="Code from app" error={err} htmlFor="c"><Input id="c" inputMode="numeric" value={code} onChange={(e) => setCode(e.target.value)} /></Field>
-          <Button type="submit" className="w-full">Turn on two-factor</Button>
-        </form>
-      ) : (
-        <Button className="w-full" onClick={async () => { try { setSetup(await post("/auth/mfa/setup")); } catch (x) { toast.error((x as Error).message); } }}>Set up authenticator app</Button>
-      )}
-      {!me.mfa_enrollment_required && !codes && <Button variant="ghost" className="mt-3 w-full" onClick={() => navigate(homeFor(me))}>Back</Button>}
+    <Shell title="Account security" subtitle={enrolling ? "Platform administrators must enable two-factor authentication before continuing." : me.user.email}>
+      <div className="space-y-8">
+        <section aria-labelledby="mfa-h" className="space-y-3">
+          <h2 id="mfa-h" className="text-sm font-semibold">Two-factor authentication</h2>
+          {codes ? (
+            <div className="space-y-3">
+              <p className="text-sm">Two-factor authentication is on. Save these recovery codes somewhere safe. Each works once and they will not be shown again.</p>
+              <pre className="rounded-md bg-muted p-3 text-sm">{codes.join("\n")}</pre>
+              <Button className="w-full" onClick={async () => { const m = await loadMe(); navigate(homeFor(m)); }}>Continue</Button>
+            </div>
+          ) : me.user.mfa_enabled ? (
+            <div className="space-y-3">
+              <p className="flex items-center gap-2 text-sm"><ShieldCheck className="h-5 w-5 text-primary" />Enabled on your account.</p>
+              {me.user.role !== "platform_admin" && (
+                <form className="space-y-2" onSubmit={async (e) => { e.preventDefault(); setOffErr(""); try { await post("/auth/mfa/disable", off); toast.success("Two-factor authentication turned off"); const m = await loadMe(); if (m) setMe(m); } catch (x) { setOffErr((x as Error).message); } }}>
+                  <p className="text-xs text-muted-foreground">To turn it off, confirm your password and a current code.</p>
+                  <Field label="Password" htmlFor="off-pw"><Input id="off-pw" type="password" autoComplete="current-password" value={off.password} onChange={(e) => setOff({ ...off, password: e.target.value })} /></Field>
+                  <Field label="Authenticator code" error={offErr} htmlFor="off-code"><Input id="off-code" inputMode="numeric" value={off.code} onChange={(e) => setOff({ ...off, code: e.target.value })} /></Field>
+                  <Button type="submit" variant="outline" size="sm">Turn off</Button>
+                </form>
+              )}
+            </div>
+          ) : setup ? (
+            <form className="space-y-3" onSubmit={async (e) => { e.preventDefault(); try { const r = await post<{ recovery_codes: string[] }>("/auth/mfa/enable", { code }); setCodes(r.recovery_codes); const m = await loadMe(); if (m) setMe(m); } catch (x) { setErr((x as Error).message); } }}>
+              <p className="text-sm">Add this key to your authenticator app (manual entry), then enter the 6-digit code.</p>
+              <code className="block break-all rounded-md bg-muted p-2 text-sm">{setup.secret}</code>
+              <Field label="Code from app" error={err} htmlFor="c"><Input id="c" inputMode="numeric" value={code} onChange={(e) => setCode(e.target.value)} /></Field>
+              <Button type="submit" className="w-full">Turn on two-factor</Button>
+            </form>
+          ) : (
+            <Button className="w-full" onClick={async () => { try { setSetup(await post("/auth/mfa/setup")); } catch (x) { toast.error((x as Error).message); } }}>Set up authenticator app</Button>
+          )}
+        </section>
+        {!enrolling && (
+          <>
+            <section aria-labelledby="pw-h" className="space-y-3">
+              <h2 id="pw-h" className="text-sm font-semibold">Change password</h2>
+              <form className="space-y-3" onSubmit={async (e) => {
+                e.preventDefault(); setPwErr("");
+                if (pw.next !== pw.confirm) { setPwErr("The new passwords do not match"); return; }
+                setPwBusy(true);
+                try { await post("/auth/change-password", { current_password: pw.current, new_password: pw.next }); toast.success("Password changed. Your other sessions were logged out."); setPw({ current: "", next: "", confirm: "" }); const m = await loadMe(); if (m) setMe(m); loadSessions(); } catch (x) { setPwErr((x as Error).message); } finally { setPwBusy(false); }
+              }}>
+                <Field label="Current password" htmlFor="pw-cur"><Input id="pw-cur" type="password" autoComplete="current-password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} /></Field>
+                <Field label="New password" hint="At least 10 characters with a letter and a number" htmlFor="pw-new"><Input id="pw-new" type="password" autoComplete="new-password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} /></Field>
+                <Field label="Confirm new password" error={pwErr} htmlFor="pw-conf"><Input id="pw-conf" type="password" autoComplete="new-password" value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} /></Field>
+                <Button type="submit" loading={pwBusy}>Change password</Button>
+              </form>
+            </section>
+            <section aria-labelledby="ss-h" className="space-y-3">
+              <h2 id="ss-h" className="text-sm font-semibold">Where you are logged in</h2>
+              {sessions === null ? <Spinner /> : (
+                <ul className="divide-y rounded-md border text-sm">
+                  {sessions.map((s) => (
+                    <li key={s.id} className="flex items-center justify-between gap-2 p-3">
+                      <span className="min-w-0"><span className="block truncate">{s.user_agent ?? "Unknown device"}</span><span className="block text-xs text-muted-foreground">{s.ip ?? "unknown address"} · last active {new Date(s.last_seen_at).toLocaleString("en-PH")}</span></span>
+                      {s.current ? <span className="text-xs font-medium text-primary">This device</span> : <Button size="sm" variant="outline" onClick={async () => { try { await del(`/auth/sessions/${s.id}`); loadSessions(); } catch (x) { toast.error((x as Error).message); } }}>Log out</Button>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+            <Button variant="ghost" className="w-full" onClick={() => navigate(homeFor(me))}>Back</Button>
+          </>
+        )}
+      </div>
     </Shell>
   );
 }

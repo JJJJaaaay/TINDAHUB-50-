@@ -11,7 +11,7 @@ Honest assessment, based on what was actually built and run in this repository.
 
 **Reports:** sales, profit and loss, supplier payables, inventory, tax summary, supplier analytics, platform report. Date filters, summaries, CSV export.
 
-**Utilities and security:** see SECURITY.md.
+**Utilities and security:** see SECURITY.md. Includes a security page for every role (change password, active sessions with revoke, TOTP setup and turn-off) and admin-assisted password resets.
 
 ## Added beyond the approved proposal (from the master prompt; confirm or remove in your documents)
 Coupons/discounts, in-app notifications and per-merchant notification preferences, bank transfer payment method, merchant-defined shipping options (fees, free-shipping thresholds, province limits), in-app database backup (restore is a documented command-line step), TOTP MFA for all users, loyalty points, automations.
@@ -21,7 +21,9 @@ Coupons/discounts, in-app notifications and per-merchant notification preference
 - **Email.** No email service: no email notifications, no email campaigns, no password reset email. Email campaigns are blocked with a clear message.
 - **Typed OpenAPI.** Swagger UI is served at `/api-docs/` from the same origin, but `openapi.json` is an endpoint catalogue generated from the route tables (135 paths, 169 operations) without request/response schemas. Request and response shapes are in `docs/API.md` and the code. Swagger's "Try it out" needs the CSRF header, so use the app or the scripts for real calls.
 - **WebAuthn/passkeys**, **supplier API integrations**, **live courier tracking** (excluded by the proposal), **tax filing** (excluded by the proposal).
-- **Frontend QA (partial).** `scripts/browser_qa.py` drives the real UI in headless Firefox (90 checks: customer order and test payment, every merchant, supplier and admin page) at desktop size and at a phone-width viewport of about 370 CSS px (Firefox headless cannot go below 500 px, so the phone run scales the page). Screenshots were reviewed. Not done: Chrome/Safari, real phones and tablets, keyboard-only and screen-reader passes, visual polish pass on every dialog.
+- **Accessibility.** axe-core (WCAG 2.0/2.1 A and AA) is clean on 29 pages and dialogs. A manual screen-reader pass was not done.
+- **Customer password recovery.** No email, so a customer who forgets a password cannot recover the account yet.
+- **Frontend QA (partial).** `scripts/browser_qa.py` drives the real UI in headless Firefox (90 checks: customer order and test payment, every merchant, supplier and admin page) at desktop size and at a phone-width viewport of about 370 CSS px (Firefox headless cannot go below 500 px, so the phone run scales the page). Screenshots were reviewed. Also covered by `browser_flows.py` (17 real UI flows) and a keyboard-only login check. Not done: Chrome/Safari, real phones and tablets, a full keyboard-only and screen-reader pass, visual polish pass on every dialog.
 - **Frontend test depth.** 10 component/unit tests plus the Firefox script above. No Playwright-style per-feature browser suite (for example POS, WMS, bank matching are covered through the API scripts, and only page loads in the browser).
 - **Supplier stock** is whatever the supplier or merchant entered; it is never synced live and the UI says so.
 - Partial-quantity picking of the same order item across several pick lists, multi-currency, multiple stores per business, tax per product, and fractional quantities are out of scope.

@@ -1,7 +1,7 @@
 import * as React from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, LogOut, Menu, Store, X, type LucideIcon } from "lucide-react";
+import { Bell, LogOut, Menu, ShieldCheck, Store, X, type LucideIcon } from "lucide-react";
 import { get, post } from "@/lib/api";
 import { homeFor, useAuth } from "@/store/auth";
 import { Badge, Button } from "@/components/ui";
@@ -61,11 +61,12 @@ export function AppShell({ brand, nav, notifPath }: { brand: string; nav: NavSec
             {me?.tenant && me.tenant.status !== "active" && <Badge>{me.tenant.status}</Badge>}
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" aria-label={`Notifications${notif.data?.unread ? ` (${notif.data.unread} unread)` : ""}`} onClick={() => navigate(notifPath)} className="relative">
-              <Bell className="h-5 w-5" />
-              {!!notif.data?.unread && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] text-white">{notif.data.unread}</span>}
+            <Button variant="ghost" size="icon" onClick={() => navigate(notifPath)} className="relative">
+              <Bell className="h-5 w-5" aria-hidden /><span className="sr-only">Notifications{notif.data?.unread ? `, ${notif.data.unread} unread` : ""}</span>
+              {!!notif.data?.unread && <span aria-hidden className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] text-white">{notif.data.unread}</span>}
             </Button>
             <div className="hidden text-right text-xs leading-tight sm:block"><div className="font-medium">{me?.user.full_name}</div><div className="text-muted-foreground">{me && titleCase(me.user.role)}</div></div>
+            <Button asChild variant="ghost" size="sm"><NavLink to="/security"><ShieldCheck className="h-4 w-4" /><span className="hidden md:inline">Security</span></NavLink></Button>
             <Button variant="outline" size="sm" onClick={logout}><LogOut className="h-4 w-4" /><span className="hidden sm:inline">Log out</span></Button>
           </div>
         </header>

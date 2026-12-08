@@ -49,6 +49,7 @@ export function ListPage({ title, description, endpoint, columns, filters = [], 
   return (
     <Wrapper>
       {!embedded && <PageHeader title={title} description={description} actions={<>{csv && <Button variant="outline" size="sm" onClick={() => download(csv + qs({ ...vals, format: "csv" }), `${title}.csv`).catch((e) => toast.error(e.message))}><Download className="h-4 w-4" />Export CSV</Button>}{headerActions}</>} />}
+      {embedded && headerActions && <div className="mb-3 flex flex-wrap items-center justify-end gap-2">{headerActions}</div>}
       <Card>
         {(search || filters.length > 0) && (
           <div className="flex flex-wrap items-end gap-3 border-b p-3">

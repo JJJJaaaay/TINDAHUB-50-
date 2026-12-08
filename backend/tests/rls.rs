@@ -1,5 +1,5 @@
 //! Database-level tests: RLS isolation, context leakage across pooled connections, composite foreign keys, append-only tables.
-//! Needs TEST_OWNER_URL (owner role) and TEST_APP_URL (the restricted application role).
+//! Needs TEST_OWNER_URL (the owner role, which has BYPASSRLS) and TEST_APP_URL (the restricted application role).
 use sqlx::{postgres::PgPoolOptions, PgPool};
 use uuid::Uuid;
 

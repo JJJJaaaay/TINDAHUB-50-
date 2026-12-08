@@ -5,7 +5,7 @@ Rust (stable, 1.80+), Node.js 20+, PostgreSQL 14+ (16 tested), `pg_dump` on the 
 
 ## 1. Database
 Run `docs/create_roles.sql` as a superuser. Two roles are used on purpose:
-- `tindahub_owner` owns the tables and runs migrations. Not used by the running API.
+- `tindahub_owner` owns the tables and runs migrations. It needs `BYPASSRLS` (or superuser) because a few `SECURITY DEFINER` lookup functions read across tenants; the migration stops with a clear message if it is missing. Not used by the running API. On a managed database without `BYPASSRLS`, run the migrations once as the provider's admin role.
 - `tindahub_app` is what the API connects as. It must not be a superuser and must not have `BYPASSRLS`, or row-level security would not apply. The API refuses to start if it is.
 
 The migrations grant the application role only what it needs and make audit and stock history append-only.

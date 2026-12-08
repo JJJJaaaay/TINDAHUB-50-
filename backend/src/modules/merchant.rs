@@ -149,6 +149,24 @@ async fn staff_update(State(st): State<AppState>, a: Auth, Path(id): Path<Uuid>,
     Ok(Json(json!({ "ok": true })))
 }
 
+#[derive(Deserialize)]
+struct ResetReq { password: String }
+
+async fn staff_reset_password(State(st): State<AppState>, a: Auth, Path(id): Path<Uuid>, Json(b): Json<ResetReq>) -> AppResult<Json<Value>> {
+    a.require("staff.edit")?;
+    let mut tx = db::begin(&st.pool, &a.db_ctx()).await?;
+    let (kind, user): (String, Uuid) = sqlx::query_as("SELECT kind, user_id FROM tenant_memberships WHERE id = $1").bind(id).fetch_optional(&mut *tx).await?.ok_or(AppError::NotFound)?;
+    if kind != "staff" { return Err(forbidden("Only staff passwords can be reset here")); }
+    let email: String = sqlx::query_scalar("SELECT email FROM users WHERE id = $1").bind(user).fetch_one(&st.pool).await?;
+    sec::validate_password(&b.password, &email)?;
+    let hash = sec::hash_password(b.password).await?;
+    sqlx::query("UPDATE users SET password_hash = $2, failed_logins = 0, locked_until = NULL WHERE id = $1").bind(user).bind(hash).execute(&st.pool).await?;
+    sqlx::query("UPDATE sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL").bind(user).execute(&st.pool).await?;
+    audit::log(&mut tx, &a, "staff.password_reset", "membership", Some(&id.to_string()), json!({ "user_id": user })).await?;
+    tx.commit().await?;
+    Ok(Json(json!({ "ok": true })))
+}
+
 async fn suppliers_list(State(st): State<AppState>, a: Auth, AxQuery(q): AxQuery<Query>) -> AppResult<Json<Value>> {
     a.require("suppliers.view")?;
     let term = q.get("q").filter(|s| !s.is_empty()).map(|s| format!("%{}%", esc_like(s)));
@@ -334,6 +352,7 @@ pub fn routes() -> Router<AppState> {
         .route("/m/roles/{id}", patch(role_update).delete(role_delete))
         .route("/m/staff", get(staff_list).post(staff_create))
         .route("/m/staff/{id}", patch(staff_update))
+        .route("/m/staff/{id}/reset-password", post(staff_reset_password))
         .route("/m/suppliers", get(suppliers_list).post(supplier_create))
         .route("/m/suppliers/link", post(supplier_link))
         .route("/m/suppliers/{id}", patch(supplier_update))

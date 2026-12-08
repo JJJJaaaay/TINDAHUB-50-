@@ -33,6 +33,8 @@ cd backend && cargo test                 # unit tests + RLS/database tests (need
 cd frontend && npm test                  # component tests
 scripts/run_all_tests.sh                 # also runs the API workflow and security scripts
 python3 scripts/browser_qa.py            # real-browser run (needs selenium, firefox, geckodriver; API serving frontend/dist)
+python3 scripts/browser_flows.py         # UI feature flows
+python3 scripts/a11y_qa.py               # axe-core accessibility audit
 ```
 Swagger UI: `/api-docs/` when the API serves the built frontend. Results and known gaps: [docs/SECURITY.md](docs/SECURITY.md) and [docs/STATUS.md](docs/STATUS.md).
 
